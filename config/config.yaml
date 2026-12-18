@@ -1,0 +1,110 @@
+# ==============================================================================
+# Addis Ababa Urban Dynamics Monitoring Configuration
+# ==============================================================================
+project:
+  name: Addis Ababa Urban Dynamics Monitoring
+  version: 2.0.0
+  study_area: Addis Ababa, Ethiopia
+  scope:
+    thematic:
+    - urban_expansion
+    - urban_heat_island
+    - air_quality
+    spatial: entire Addis Ababa administrative boundary, including sub-cities, transport corridors, and industrial zones
+    historical_start_year: 2006
+    historical_end_year: 2025
+    near_real_time: true
+    pollutants:
+    - PM2.5
+    - NO2
+    - SO2
+
+gee:
+  project: null
+
+aoi:
+  path: data/Addis_Ababa.shp
+  crs: EPSG:4326
+  projected_crs: EPSG:32637
+  expected_bounds:
+    min_lon: 38.4
+    max_lon: 39.1
+    min_lat: 8.7
+    max_lat: 9.3
+
+processing:
+  cloud_threshold: 35          # Increased from 20 to 35 to prevent dropped years in cloudy periods
+  exclude_l7_slc_off: false   # Keeps Landsat 7 to fill data gaps for 2004-2007 and 2012
+  default_reducer: median
+  scale: 30
+  max_pixels: 10000000000
+
+analysis:
+  lulc_classifier: RandomForest
+  rf_trees: 200
+  validation_split: 0.3
+  reference_source: worldcover
+  reference_path: data/reference/training_points.gpkg
+  reference_class_field: class
+  min_samples_per_class: 100
+  worldcover:
+    collection: ESA/WorldCover/v200
+    class_map:
+      50: 1   # ESA 50 (Built-up)              -> Class 1: Built-up
+      10: 2   # ESA 10 (Tree cover)            -> Class 2: Forest/Dense Veg
+      40: 3   # ESA 40 (Cropland)              -> Class 3: Cropland
+      30: 4   # ESA 30 (Grassland)             -> Class 4: Grassland
+      20: 4   # ESA 20 (Shrubland)             -> Class 4: Grassland
+      60: 5   # ESA 60 (Bare / sparse)         -> Class 5: Bare Land
+      70: 5   # ESA 70 (Snow and ice)          -> Class 5: Bare Land
+      80: 6   # ESA 80 (Permanent water)       -> Class 6: Water
+      90: 6   # ESA 90 (Herbaceous wetland)    -> Class 6: Water
+      95: 2   # ESA 95 (Mangroves)             -> Class 2: Forest/Dense Veg
+      100: 4  # ESA 100 (Moss and lichen)      -> Class 4: Grassland
+
+environmental_pressure:
+  weights:
+    lst: 0.2
+    uhi: 0.15
+    ndbi: 0.15
+    no2: 0.15
+    co: 0.1
+    aerosol: 0.1
+    ndvi_loss: 0.15
+  normalisation_percentiles:
+  - 2
+  - 98
+
+temporal:
+  compositing_periods:
+  - annual
+  - seasonal
+  - monthly
+  seasons:
+    dry:
+    - 11
+    - 12
+    - 1
+    - 2
+    small_rains:
+    - 3
+    - 4
+    - 5
+    wet:
+    - 6
+    - 7
+    - 8
+    - 9
+    short_dry:
+    - 10
+  preferred_season: dry
+
+export:
+  scale: 30
+  crs: EPSG:32637
+  max_pixels: 10000000000
+  file_format: GeoTIFF
+
+logging:
+  level: INFO
+  file: outputs/logs/run.log

@@ -1,0 +1,10 @@
+# Auto-generated defaults for sensors.yaml
+sensors:
+  landsat:
+    start_year: 1984
+    tiers:
+    - T1
+  sentinel2:
+    start_year: 2015
+  air_quality:
+    start_year: 2018

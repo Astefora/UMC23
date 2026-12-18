@@ -1,0 +1,22 @@
+# Auto-generated defaults for storage.yaml
+storage:
+  local:
+    enabled: true
+    base_path: outputs
+    structure:
+      satellite: satellite
+      lulc: lulc
+      lst: lst
+      uhi: uhi
+      air_quality: air_quality
+      environmental_pressure: environmental_pressure
+      reports: reports
+      figures: figures
+      metadata: metadata
+      logs: logs
+  drive:
+    enabled: false
+    folder: Addis_Ababa_Urban_Monitoring
+    confirm_reexport: true
+  catalog:
+    path: metadata/catalog.sqlite

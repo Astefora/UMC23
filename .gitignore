@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Products and catalogue are generated, not source.
+outputs/
+metadata/*.sqlite
+metadata/*.sqlite-*
+!outputs/.gitkeep
+
+# Study area and reference data are usually licensed separately.
+data/*.shp
+data/*.shx
+data/*.dbf
+data/*.prj
+data/*.cpg
+data/*.gpkg
+!data/reference/.gitkeep
+
+# Local machine config overrides.
+config/local.yaml
+.env

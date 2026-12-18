@@ -1,0 +1,38 @@
+# Core framework
+earthengine-api>=0.1.380
+geopandas>=1.0
+pyogrio>=0.7
+shapely>=2.0
+pyproj>=3.5
+numpy>=1.24
+rasterio>=1.3
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3
+PyYAML>=6.0
+Jinja2>=3.1
+matplotlib>=3.7
+Django>=5.0,<6.0
+
+# Interactive dashboard (`streamlit run dashboard/app.py`)
+streamlit>=1.39          # 1.39+ for width="stretch"; use_container_width is gone
+pydeck>=0.9   
+folium>=0.16
+plotly>=5.0
+streamlit-folium>=0.20
+
+# Optional -- the framework reports these as absent rather than failing.
+# Install only what you use.
+#
+# geemap>=0.28           # required only for interactive maps in the notebook
+# pymannkendall>=1.4.3   # convenience; Mann-Kendall is implemented in-package
+# seaborn>=0.13          # plot styling
+# psutil>=5.9            # memory reporting
+
+# Development
+pytest>=8.0
+
+# NOTE on fiona: GeoPandas 1.0 (June 2024) made Pyogrio the default I/O engine
+# and no longer installs Fiona. Nothing in this framework imports fiona. If you
+# do need it for some other reason, install it with your package manager's GDAL
+# rather than hunting for a matching wheel.

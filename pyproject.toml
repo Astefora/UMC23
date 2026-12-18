@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "urban-monitoring"
+version = "2.0.0"
+description = "Addis Ababa urban dynamics monitoring framework (LULC, LST/UHI, air quality, environmental pressure)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Urban Dynamics Monitoring Team" }]
+
+dependencies = [
+    "earthengine-api>=0.1.380",
+    "geopandas>=1.0",
+    "pyogrio>=0.7",
+    "shapely>=2.0",
+    "pyproj>=3.5",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+    "PyYAML>=6.0",
+    "Jinja2>=3.1",
+    "matplotlib>=3.7",
+    "folium>=0.16",
+    "plotly>=5.0",
+    "streamlit-folium>=0.20",
+]
+
+[project.optional-dependencies]
+# Only needed to write local GeoTIFF products.
+raster = ["rasterio>=1.3"]
+# Only needed for interactive folium maps inside the notebook.
+maps = ["geemap>=0.28"]
+# Convenience only: the Mann-Kendall test is implemented in-package.
+trends = ["pymannkendall>=1.4.3"]
+reporting = ["seaborn>=0.13"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+urban-monitoring = "urban_monitoring.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["urban_monitoring*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]

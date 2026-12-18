@@ -1,0 +1,49 @@
+# ==============================================================================
+# LULC Class Definitions (Target Schema)
+# ==============================================================================
+lulc_classes:
+  1:
+    name: Built-up
+    color: '#FF0000'
+    urban: true
+  2:
+    name: Forest/Dense Vegetation
+    color: '#006400'
+    urban: false
+  3:
+    name: Cropland
+    color: '#FFFF00'
+    urban: false
+  4:
+    name: Grassland
+    color: '#90EE90'
+    urban: false
+  5:
+    name: Bare Land
+    color: '#D2B48C'
+    urban: false
+  6:
+    name: Water
+    color: '#0000FF'
+    urban: false
+
+# ==============================================================================
+# Analysis & Sampling Settings (CRITICAL FOR WORLDCOVER TO WORK)
+# ==============================================================================
+analysis:
+  reference_source: "worldcover"
+  min_samples_per_class: 100
+  validation_split: 0.3
+  rf_trees: 150
+  
+  # Translation table: ESA WorldCover code -> Your Target Class ID above
+  worldcover:
+    class_map:
+      50: 1   # ESA WorldCover Built-up (50) -> Class 1 (Built-up)
+      10: 2   # ESA WorldCover Tree cover (10) -> Class 2 (Forest/Dense Veg)
+      40: 3   # ESA WorldCover Cropland (40) -> Class 3 (Cropland)
+      30: 4   # ESA WorldCover Grassland (30) -> Class 4 (Grassland)
+      20: 4   # ESA WorldCover Shrubland (20) -> Class 4 (Grassland)
+      60: 5   # ESA WorldCover Bare / sparse (60) -> Class 5 (Bare Land)
+      80: 6   # ESA WorldCover Permanent Water (80) -> Class 6 (Water)
+      90: 6   # ESA WorldCover Herbaceous Wetland (90) -> Class 6 (Water)

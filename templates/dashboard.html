@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Addis Urban Monitoring</title>
+    <style>
+      :root {
+        --bg: #041823;
+        --bg-2: #071e2d;
+        --panel: rgba(11, 23, 33, 0.94);
+        --sidebar: #0d1c2a;
+        --sidebar-2: #122735;
+        --text: #ecf5ff;
+        --muted: #9fb3c8;
+        --muted-2: #69829a;
+        --border: rgba(170, 188, 201, 0.18);
+        --teal: #0d8b86;
+        --teal-2: #0f766e;
+        --tab: rgba(142, 158, 170, 0.15);
+        --white: #fdfdfd;
+        --shadow: rgba(0, 0, 0, 0.18);
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        width: 100%;
+        min-height: 100%;
+        font-family: Arial, Helvetica, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      body {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      .layout {
+        display: flex;
+        width: 100%;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        width: 300px;
+        background: linear-gradient(180deg, #0c1a2a 0%, #0e1d2d 100%);
+        border-right: 1px solid rgba(255,255,255,0.05);
+        padding: 16px 18px 18px;
+      }
+
+      .sidebar .title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: white;
+        font-weight: 700;
+        font-size: 1.05rem;
+        margin: 6px 0 18px 4px;
+      }
+
+      .sidebar .icon {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        background: linear-gradient(135deg, #dfeaf4, #7ca2ce);
+        border: 1px solid rgba(255,255,255,0.3);
+        position: relative;
+      }
+
+      .sidebar .icon::before {
+        content: "";
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: rgba(30, 41, 59, 0.7);
+        left: 3px;
+        top: 3px;
+        border-radius: 2px;
+      }
+
+      .sidebar-section {
+        margin-top: 14px;
+      }
+
+      .sidebar-label {
+        font-size: 16px;
+        color: #eff6ff;
+        margin: 14px 0 10px;
+        font-weight: 600;
+      }
+
+      .select-box {
+        width: 100%;
+        padding: 12px 12px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 8px;
+        color: var(--text);
+        appearance: none;
+        font-size: 15px;
+      }
+
+      .slider-wrap {
+        margin-top: 10px;
+      }
+
+      .slider-wrap label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--text);
+        font-size: 15px;
+      }
+
+      .slider-wrap input[type="range"] {
+        width: 100%;
+        accent-color: #d6e5ee;
+      }
+
+      .check-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+        color: #ebf4ff;
+        font-size: 15px;
+      }
+
+      .check-row input {
+        width: 16px;
+        height: 16px;
+        accent-color: #dfeaf6;
+      }
+
+      .calendar-card {
+        margin-top: 18px;
+        background: rgba(170, 222, 203, 0.22);
+        border: 1px solid rgba(186, 230, 214, 0.4);
+        border-radius: 10px;
+        padding: 12px 12px 14px;
+        color: #dff7ee;
+      }
+
+      .calendar-card .small {
+        display: block;
+        color: #dff7ee;
+        opacity: 0.9;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 6px;
+      }
+
+      .calendar-card strong {
+        display: block;
+        font-size: 15px;
+        margin-bottom: 2px;
+      }
+
+      .study-box {
+        margin-top: 22px;
+        padding-top: 16px;
+      }
+
+      .study-box .label {
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 12px;
+        color: #a2b6c7;
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .study-box .value {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .study-box .version {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .main {
+        flex: 1;
+        background: linear-gradient(180deg, #03131d 0%, #020f18 100%);
+        padding: 18px 22px 18px 18px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 6px 4px 10px;
+        margin-bottom: 18px;
+      }
+
+      .topbar .status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #dfeaf6;
+        font-size: 15px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .status .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #8de5d0;
+        box-shadow: 0 0 12px rgba(141, 229, 208, 0.9);
+      }
+
+      .deploy-btn {
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.08);
+        color: #e7eef6;
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-size: 14px;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #0f7d73, #0d7a75 60%, #0f7f7a 100%);
+        border-radius: 14px;
+        padding: 28px 26px;
+        margin-bottom: 22px;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.2;
+        font-weight: 800;
+        color: white;
+      }
+
+      .hero p {
+        margin: 10px 0 0;
+        font-size: 15px;
+        color: rgba(255,255,255,0.96);
+      }
+
+      .tabs {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        background: rgba(255,255,255,0.02);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 12px;
+        padding: 6px 8px;
+        width: fit-content;
+        min-width: 100%;
+      }
+
+      .scope-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .scope-tab {
+        min-height: 74px;
+        padding: 14px 16px;
+        text-align: left;
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 10px;
+        background: rgba(255,255,255,0.035);
+        color: #dceaf5;
+        cursor: pointer;
+      }
+
+      .scope-tab strong,
+      .scope-tab span {
+        display: block;
+      }
+
+      .scope-tab strong {
+        font-size: 16px;
+        margin-bottom: 5px;
+      }
+
+      .scope-tab span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .scope-tab.active {
+        background: rgba(15, 125, 115, 0.3);
+        border-color: rgba(141, 229, 208, 0.65);
+        box-shadow: inset 0 0 0 1px rgba(141, 229, 208, 0.12);
+      }
+
+      .tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba(219,231,241,0.8);
+        background: transparent;
+        border: none;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+      }
+
+      .tab.active {
+        background: rgba(255,255,255,0.08);
+        color: #f0f5fa;
+        border: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .tab-panel {
+        display: none;
+        animation: fadeIn 0.2s ease;
+      }
+
+      .tab-panel.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .tab .mini {
+        font-size: 13px;
+      }
+
+      .content-panel {
+        margin-top: 18px;
+        padding: 18px 0 0;
+      }
+
+      .content-panel h2 {
+        margin: 0 0 18px;
+        font-size: 22px;
+        font-weight: 700;
+        color: white;
+      }
+
+      .field-row {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+
+      .field-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #eff6ff;
+        font-size: 15px;
+      }
+
+      .radio {
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(239,245,250,0.76);
+        border-radius: 50%;
+        display: inline-block;
+        position: relative;
+      }
+
+      .radio.selected::after {
+        content: "";
+        position: absolute;
+        inset: 3px;
+        border-radius: 50%;
+        background: #eef5ff;
+      }
+
+      .slider-area {
+        margin-top: 16px;
+      }
+
+      .slider-area .label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #f0f4fa;
+        font-size: 15px;
+        margin-bottom: 8px;
+      }
+
+      .slider-area input[type="range"] {
+        width: 100%;
+        accent-color: #dfeaf6;
+      }
+
+      .slider-area .year {
+        font-size: 14px;
+        color: #dfeaf6;
+      }
+
+      .right-value {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: -10px;
+        color: #dfeaf6;
+        font-size: 13px;
+      }
+
+      @media (max-width: 1000px) {
+        .layout { display: block; }
+        .sidebar { width: 100%; }
+        .scope-tabs { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="title"><span class="icon"></span> Visualization</div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Basemap</div>
+          <select class="select-box">
+            <option>OpenStreetMap (OSM)</option>
+          </select>
+        </div>
+
+        <div class="sidebar-section slider-wrap">
+          <label>Opacity</label>
+          <input type="range" value="80" min="0" max="100" />
+        </div>
+
+        <div class="sidebar-section">
+          <label class="check-row"><input type="checkbox" checked /> Legends</label>
+          <label class="check-row"><input type="checkbox" checked /> AOI Boundary</label>
+        </div>
+
+        <div class="calendar-card">
+          <span class="small">Ethiopian Calendar</span>
+          <strong>Year: 2019 E.C.</strong>
+          <div>Meskerem 14, 2019 E.C.</div>
+        </div>
+
+        <div class="study-box">
+          <span class="label">Study Area</span>
+          <div class="value">539.20 <span style="font-size: 18px; color: #cfe3f5;">km²</span></div>
+          <div class="version">v2.0.0</div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="topbar">
+          <div></div>
+          <div class="status"><span class="dot"></span> Connecting <button class="deploy-btn">Deploy</button></div>
+        </div>
+
+        <div class="hero">
+          <h1>Addis Ababa Urban Dynamics Platform</h1>
+          <p>Engine: Local Files • Unified monitoring of urban expansion, UHI, and air quality</p>
+          <p style="margin-top: 7px; font-size: 14px; color: rgba(255,255,255,0.82);">Addis Ababa administrative boundary • 20-year historical trends (2006-2025) • 2026 near-real-time updates</p>
+        </div>
+
+        <div class="scope-tabs" role="tablist" aria-label="Research scope dashboards">
+          <button type="button" class="scope-tab active" data-tab="urban-expansion" role="tab" aria-selected="true">
+            <strong>Urban Expansion</strong>
+            <span>LULC change, growth, and spatial trends</span>
+          </button>
+          <button type="button" class="scope-tab" data-tab="urban-heat-island" role="tab" aria-selected="false">
+            <strong>Urban Heat Island</strong>
+            <span>LST, heat intensity, and seasonal variation</span>
+          </button>
+          <button type="button" class="scope-tab" data-tab="air-quality" role="tab" aria-selected="false">
+            <strong>Air Quality</strong>
+            <span>PM2.5, NO2, SO2, and monitoring episodes</span>
+          </button>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Analysis tools">
+          <button type="button" class="tab" data-tab="land-cover">🗺️ Land Cover</button>
+          <button type="button" class="tab" data-tab="urban-change">🔄 Urban Change</button>
+          <button type="button" class="tab" data-tab="thermal-uhi">🌡️ Thermal &amp; UHI</button>
+          <button type="button" class="tab" data-tab="spectral-indices">📈 Spectral Indices</button>
+          <button type="button" class="tab" data-tab="hotspots">🔥 Hotspots</button>
+          <button type="button" class="tab active" data-tab="composites">🛰️ Composites</button>
+          <button type="button" class="tab" data-tab="time-slider">⏱️ Time Slider</button>
+          <button type="button" class="tab" data-tab="side-by-side">🔍 Side-by-Side</button>
+          <button type="button" class="tab" data-tab="draw-query">📐 Draw &amp; Query</button>
+          <button type="button" class="tab" data-tab="real-time">📡 Real-Time</button>
+          <button type="button" class="tab" data-tab="report">📊 Report</button>
+        </div>
+
+        <section class="content-panel">
+          {% include "dashboard/urban_expansion.html" %}
+          {% include "dashboard/urban_heat_island.html" %}
+          {% include "dashboard/air_quality.html" %}
+
+          <div class="tab-panel" id="panel-land-cover">
+            <h2>Land Cover</h2>
+            <div class="field-row">
+              <div class="field-group"><span class="radio selected"></span><span>Landsat (30m)</span></div>
+              <div class="field-group"><span class="radio"></span><span>Sentinel-2 (10m)</span></div>
+            </div>
+            <div class="slider-area">
+              <div class="label"><span>Classification year</span><span class="year">2023</span></div>
+              <input type="range" value="2023" min="1995" max="2026" />
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-urban-change">
+            <h2>Urban Change</h2>
+            <div class="field-row">
+              <div class="field-group"><span class="radio selected"></span><span>Built-up expansion</span></div>
+              <div class="field-group"><span class="radio"></span><span>Landscape fragmentation</span></div>
+            </div>
+            <div class="slider-area">
+              <div class="label"><span>Change period</span><span class="year">1995 → 2026</span></div>
+              <input type="range" value="2026" min="1995" max="2026" />
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-thermal-uhi">
+            <h2>Thermal &amp; UHI</h2>
+            <div class="field-row">
+              <div class="field-group"><span class="radio selected"></span><span>LST anomaly</span></div>
+              <div class="field-group"><span class="radio"></span><span>Surface emissivity</span></div>
+            </div>
+            <div class="slider-area">
+              <div class="label"><span>Thermal threshold</span><span class="year">35°C</span></div>
+              <input type="range" value="35" min="20" max="45" />
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-spectral-indices">
+            <h2>Spectral Indices</h2>
+            <div class="field-row">
+              <div class="field-group"><span class="radio selected"></span><span>NDVI</span></div>
+              <div class="field-group"><span class="radio"></span><span>NDBI</span></div>
+              <div class="field-group"><span class="radio"></span><span>NDWI</span></div>
+            </div>
+            <div class="slider-area">
+              <div class="label"><span>Index strength</span><span class="year">0.72</span></div>
+              <input type="range" value="72" min="0" max="100" />
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-hotspots">
+            <h2>Hotspots</h2>
+            <div class="field-row">
+              <div class="field-group"><span class="radio selected"></span><span>Kernel density</span></div>
+              <div class="field-group"><span class="radio"></span><span>Risk clusters</span></div>
+            </div>
+            <div class="slider-area">
+              <div class="label"><span>Hotspot radius</span><span class="year">2.0 km</span></div>
+              <input type="range" value="2" min="0.5" max="5" step="0.1" />
+            </div>
+          </div>
+
+          <div class="tab-panel active" id="panel-composites">
+            <h2>Annual Composites</h2>
+
+            <div class="field-row">
+              <div class="field-group">
+                <span class="radio selected"></span>
+                <span>Landsat (30m)</span>
+              </div>
+              <div class="field-group">
+                <span class="radio"></span>
+                <span>Sentinel-2 (10m)</span>
+              </div>
+            </div>
+
+            <div class="field-row" style="margin-top: 12px;">
+              <div class="field-group" style="display:block;">
+                <div style="font-size:15px; margin-bottom: 8px; color: #f0f5fa;">Year</div>
+                <div class="slider-area">
+                  <div class="label"><span> </span><span class="year">2026</span></div>
+                  <input type="range" value="2026" min="1995" max="2026" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-time-slider">
+            <h2>Time Slider</h2>
+            <div class="slider-area">
+              <div class="label"><span>Temporal window</span><span class="year">2020–2026</span></div>
+              <input type="range" value="2026" min="1995" max="2026" />
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-side-by-side">
+            <h2>Side-by-Side</h2>
+            <div class="field-row">
+              <div class="field-group"><span class="radio selected"></span><span>Baseline imagery</span></div>
+              <div class="field-group"><span class="radio"></span><span>Current imagery</span></div>
+            </div>
+            <div class="slider-area">
+              <div class="label"><span>Comparison offset</span><span class="year">+12 years</span></div>
+              <input type="range" value="12" min="1" max="25" />
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-draw-query">
+            <h2>Draw &amp; Query</h2>
+            <div class="field-row">
+              <div class="field-group"><span class="radio selected"></span><span>Draw polygon</span></div>
+              <div class="field-group"><span class="radio"></span><span>Query feature</span></div>
+            </div>
+            <div class="slider-area">
+              <div class="label"><span>Selection buffer</span><span class="year">500 m</span></div>
+              <input type="range" value="500" min="100" max="2000" step="50" />
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-real-time">
+            <h2>Real-Time</h2>
+            <div class="field-row">
+              <div class="field-group"><span class="radio selected"></span><span>Sensor feed</span></div>
+              <div class="field-group"><span class="radio"></span><span>Station alerts</span></div>
+            </div>
+            <div class="slider-area">
+              <div class="label"><span>Update interval</span><span class="year">15 min</span></div>
+              <input type="range" value="15" min="5" max="60" step="5" />
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-report">
+            <h2>Report</h2>
+            <div class="field-row">
+              <div class="field-group"><span class="radio selected"></span><span>Summary report</span></div>
+              <div class="field-group"><span class="radio"></span><span>Landscape summary</span></div>
+            </div>
+            <div class="slider-area">
+              <div class="label"><span>Report format</span><span class="year">HTML</span></div>
+              <input type="range" value="1" min="0" max="2" />
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const tabs = document.querySelectorAll('.tab, .scope-tab');
+      const panels = document.querySelectorAll('.tab-panel');
+
+      function activateTab(tabId) {
+        tabs.forEach((button) => {
+          const isActive = button.dataset.tab === tabId;
+          button.classList.toggle('active', isActive);
+          button.setAttribute('aria-selected', String(isActive));
+        });
+
+        panels.forEach((panel) => {
+          panel.classList.toggle('active', panel.id === `panel-${tabId}`);
+        });
+
+        if (window.history && window.history.pushState) {
+          const nextHash = tabId ? `#${tabId}` : '';
+          window.history.pushState(null, '', nextHash);
+        }
+      }
+
+      tabs.forEach((button) => {
+        button.addEventListener('click', () => activateTab(button.dataset.tab));
+      });
+
+      window.addEventListener('hashchange', () => {
+        const hash = window.location.hash.replace('#', '');
+        if (hash && document.querySelector(`[data-tab="${hash}"]`)) {
+          activateTab(hash);
+        }
+      });
+
+      const initialTab = window.location.hash.replace('#', '') || 'urban-expansion';
+      if (document.querySelector(`[data-tab="${initialTab}"]`)) {
+        activateTab(initialTab);
+      }
+    </script>
+  </body>
+</html>
